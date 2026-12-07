@@ -395,6 +395,7 @@
 
   .case-modal__context {
     color: var(--copy-secondary);
+    white-space: pre-line;
   }
 
   .case-modal__section {
@@ -534,6 +535,7 @@
 
   .case-modal__proof-card p {
     color: var(--copy-secondary);
+    white-space: pre-line;
   }
 
   .case-modal__architecture {

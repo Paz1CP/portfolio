@@ -266,18 +266,11 @@
   .experience-item__link {
     position: relative;
     z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-4);
-    min-height: 2.75rem;
-    color: var(--leather-gold-soft);
-    font-size: var(--label-m-size);
-    font-weight: 650;
     pointer-events: auto;
   }
 
-  .experience-item__link:hover {
-    text-decoration: underline;
+  .experience-item__link.btn-primary {
+    color: var(--text-inverse) !important;
   }
 
   @media (min-width: 1180px) {

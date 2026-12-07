@@ -99,8 +99,14 @@ function ExperienceTimelineItem({
           </div>
 
           <div className="experience-item__actions">
-            {item.links.map(({ href, label }) => (
-              <a key={href} className="focus-ring experience-item__link" href={href} target="_blank" rel="noreferrer">
+            {item.links.map(({ href, label, primary }) => (
+              <a
+                key={href}
+                className={`btn ${primary ? "btn-primary" : "btn-secondary"} focus-ring experience-item__link`}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {label}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>

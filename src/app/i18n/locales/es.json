@@ -103,11 +103,63 @@
                     },
                     {
                         "href": "https://mirai-web-4nag7kzycq-uk.a.run.app",
-                        "label": "Aplicación"
+                        "label": "Aplicación",
+                        "primary": true
                     },
                     {
                         "href": "https://github.com/Paz1CP/mirai/tree/main/docs",
                         "label": "Documentación técnica"
+                    }
+                ]
+            },
+            {
+                "slug": "cookpilot-web",
+                "date": "ABR 2026 – SEP 2026",
+                "role": "Ingeniero de Software Frontend y Diseñador UI/UX",
+                "company": "CookPilot Web",
+                "contextLabel": "Producto comercial propio",
+                "cover": "/images/experience/CookPilot Web/landing_hero.png",
+                "coverAlt": "Hero cinematográfico y tipografía editorial",
+                "logo": "/images/experience/CookPilot/cookpilot_logo.png?v=20261125",
+                "summary": "Plataforma web comercial que combina narrativa cinematográfica, experiencias interactivas de producto y un sistema dinámico de descubrimiento de contenido culinario, desarrollada con React, Next.js y TypeScript.",
+                "details": [
+                    "Diseñé y desarrollé una plataforma web de producción con React, Next.js y TypeScript, combinando componentes reutilizables, React Hooks, gestión de estado, Server y Client Components y una arquitectura modular por funcionalidades.",
+                    "Creé una identidad visual original y una experiencia cinematográfica controlada por scroll mediante GSAP, ScrollTrigger, Motion, CSS personalizado, composiciones responsivas y un sistema de diseño centralizado.",
+                    "Desarrollé demostraciones interactivas de producto, listas de compras dinámicas, carruseles de recetas, experiencias de cocina guiada y comparadores Free/Pro.",
+                    "Implementé CookShare, una plataforma pública de descubrimiento de contenido con búsqueda facetada, filtros multidimensionales, rutas dinámicas, paginación por cursor e integración con backend mediante APIs REST y RPCs de PostgreSQL.",
+                    "Implementé renderizado del lado del servidor, SEO técnico, datos estructurados, sitemaps dinámicos, internacionalización, caching, optimización de imágenes y despliegue en producción sobre Vercel."
+                ],
+                "tags": [
+                    "React",
+                    "Next.js",
+                    "TypeScript",
+                    "GSAP",
+                    "ScrollTrigger",
+                    "Motion",
+                    "CSS3",
+                    "UI/UX Design",
+                    "Design Systems",
+                    "SSR",
+                    "REST APIs",
+                    "Supabase",
+                    "PostgreSQL RPCs",
+                    "Technical SEO",
+                    "i18n",
+                    "Vercel"
+                ],
+                "links": [
+                    {
+                        "label": "Sitio web",
+                        "href": "https://cookpilot.pro/",
+                        "primary": true
+                    },
+                    {
+                        "label": "GitHub",
+                        "href": "https://github.com/Paz1CP/CookPilot-Web"
+                    },
+                    {
+                        "label": "Documentación técnica",
+                        "href": "https://github.com/Paz1CP/CookPilot-Web/tree/master/docs"
                     }
                 ]
             },
@@ -149,7 +201,8 @@
                 "links": [
                     {
                         "href": "https://cookpilot.pro/",
-                        "label": "Sitio web"
+                        "label": "Sitio web",
+                        "primary": true
                     },
                     {
                         "href": "https://play.google.com/store/apps/details?id=com.cookpilot.pe",
@@ -190,7 +243,8 @@
                 "links": [
                     {
                         "href": "https://www.jmperu.com/es",
-                        "label": "Sitio web"
+                        "label": "Sitio web",
+                        "primary": true
                     }
                 ]
             },
@@ -229,7 +283,8 @@
                 "links": [
                     {
                         "href": "https://play.google.com/store/apps/details?id=gps.app4track.com&hl=es_PE",
-                        "label": "Google Play"
+                        "label": "Google Play",
+                        "primary": true
                     }
                 ]
             }
@@ -582,6 +637,248 @@
                     "label": "Restauración de release",
                     "description": "Restauración exitosa de la release verificada."
                 }
+            ]
+        },
+        {
+            "slug": "cookpilot-web",
+            "projectName": "CookPilot Web",
+            "eyebrow": "Ingeniería Frontend / Diseño UI/UX",
+            "title": "Ingeniería frontend avanzada y diseño web cinematográfico.",
+            "context": "CookPilot Web es la plataforma comercial y de descubrimiento público del ecosistema CookPilot. Combina una experiencia de producto editorial y cinematográfica con una aplicación web funcional que permite descubrir, explorar y compartir contenido culinario.\n\nLa plataforma fue diseñada para establecer una identidad visual diferenciada, comunicar las capacidades del producto móvil mediante experiencias interactivas y crear un canal de adquisición orgánica a través de contenido público consultable e indexable.",
+            "owned": "Diseñé y desarrollé la plataforma de principio a fin, liderando su dirección artística, UX/UI, sistema de diseño, arquitectura frontend, implementación con React y Next.js, ingeniería de animaciones, integración con backend, descubrimiento de contenido público, SEO técnico y despliegue en producción.",
+            "purpose": "Construir una experiencia web comercial que combine sofisticación visual con funcionalidades reales de aplicación, demostrando cómo React y Next.js permiten desarrollar tanto experiencias narrativas de producto como interfaces basadas en datos dentro de una misma arquitectura.",
+            "role": "Ingeniero de Software Frontend y Diseñador UI/UX",
+            "timeline": "ABR 2026 – SEP 2026",
+            "images": [
+                {
+                    "src": "/images/experience/CookPilot Web/landing_hero.png",
+                    "alt": "Hero cinematográfico y tipografía editorial"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/recipe_import_dark.png",
+                    "alt": "Narrativa de producto y presentación de importación de recetas en tema oscuro"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/menu_composition.png",
+                    "alt": "Composición editorial de menús y fotografía gastronómica"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/weekly_planning.png",
+                    "alt": "Visualización de la planificación semanal"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/guided_cooking.png",
+                    "alt": "Demostración interactiva de cocina guiada"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/saved_recipes.png",
+                    "alt": "Layout editorial de recetas guardadas"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/pro_comparison_dark.png",
+                    "alt": "Comparador interactivo Free y Pro en tema oscuro"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/recipe_import_light.png",
+                    "alt": "Narrativa de producto y presentación de importación de recetas en tema claro"
+                },
+                {
+                    "src": "/images/experience/CookPilot Web/pro_comparison_light.png",
+                    "alt": "Comparador interactivo Free y Pro en tema claro"
+                }
+            ],
+            "keyWork": [
+                {
+                    "title": "Ingeniería React y arquitectura frontend",
+                    "body": "Desarrollé una arquitectura frontend modular organizada por funcionalidades con React 19 y TypeScript, separando módulos funcionales, componentes compartidos, presentación, gestión de estado y acceso a datos.\n\nImplementé composición de componentes reutilizables, React Hooks, Context, estado derivado, interacciones basadas en eventos y gestión del ciclo de vida para coordinar interfaces dinámicas, estados de aplicación y sistemas de animación."
+                },
+                {
+                    "title": "Arquitectura Next.js y renderizado híbrido",
+                    "body": "Desarrollé la plataforma con Next.js 16 App Router, combinando Server Components y Client Components según los requisitos de renderizado, interactividad y acceso a datos.\n\nImplementé navegación localizada, segmentos de ruta dinámicos, renderizado del lado del servidor, Route Handlers, generación centralizada de metadata, redirecciones canónicas, estados de carga, caching y estrategias de revalidación."
+                },
+                {
+                    "title": "Narrativa cinematográfica controlada por scroll",
+                    "body": "Diseñé e implementé una landing cinematográfica mediante GSAP y ScrollTrigger, orquestando múltiples escenas visuales a través de un único timeline reversible controlado por el desplazamiento del usuario.\n\nCoordiné movimiento semántico, continuidad de objetos, transformaciones espaciales, perspectiva, revelaciones tipográficas y transiciones entre estados del producto. Desarrollé composiciones adaptadas al viewport, comportamientos diferenciados para desktop y móvil, recalibración ante cambios de dimensiones y adaptaciones para preferencias de movimiento reducido."
+                },
+                {
+                    "title": "Diseño UI/UX y dirección artística",
+                    "body": "Establecí una dirección artística original que combina diseño editorial premium, fotografía gastronómica, tipografía monumental y visualización cinematográfica del producto.\n\nDesarrollé un sistema de diseño centralizado con design tokens en CSS, elementos visuales reutilizables, tipografía, espaciado, tratamiento de superficies, layouts personalizados, composiciones responsivas y temas claro y oscuro.\n\nDiseñé la experiencia visual alrededor de la jerarquía, el ritmo, el espacio negativo intencional, la claridad de interacción y la coherencia de marca."
+                },
+                {
+                    "title": "Experiencias interactivas de producto",
+                    "body": "Desarrollé demostraciones comerciales interactivas que trasladan las capacidades del producto móvil a experiencias web, incluyendo selección de ingredientes, filtrado de listas de compras, procedencia de ingredientes, secuencias de cocina guiada, carruseles de descubrimiento de recetas y comparadores dinámicos Free/Pro.\n\nImplementé interfaces controladas por estado, transiciones automáticas y manuales, interacciones mediante teclado y estados de interacción accesibles."
+                },
+                {
+                    "title": "CookShare y descubrimiento de contenido público",
+                    "body": "Diseñé e implementé CookShare como la capa pública de descubrimiento y distribución del ecosistema del producto.\n\nDesarrollé una galería basada en datos reales con búsqueda facetada, filtros culinarios y nutricionales, inclusión y exclusión de ingredientes, exploración de categorías, carga incremental de resultados y paginación por cursor.\n\nConstruí páginas públicas dinámicas para recetas, menús, planes diarios, planes semanales, listas de compras, ingredientes y categorías, utilizando URLs canónicas localizadas y asociadas a la identidad del autor cuando corresponde."
+                },
+                {
+                    "title": "Integración frontend–backend",
+                    "body": "Conecté las interfaces React y los servicios de servidor de Next.js con el backend compartido de Supabase/PostgreSQL mediante Route Handlers REST y RPCs SQL.\n\nImplementé contratos de consulta tipados, normalización de filtros, sincronización del estado de búsqueda con la URL, proyecciones de datos públicos, serialización de cursores, deduplicación de resultados, estados de carga y manejo de errores.\n\nCentralicé la resolución de objetos públicos y la transformación de datos para reutilizar el dominio culinario existente sin duplicar la lógica de negocio del backend."
+                },
+                {
+                    "title": "SEO técnico y descubrimiento orgánico",
+                    "body": "Implementé una arquitectura SEO multilingüe basada en contenido público renderizado en servidor, metadata dinámica, URLs canónicas, alternativas localizadas, metadata Open Graph y datos estructurados.\n\nDesarrollé sitemaps XML dinámicos, directivas robots y Schema.org JSON-LD para recetas, breadcrumbs y entidades del sitio web, convirtiendo el catálogo de contenido público en una superficie de descubrimiento orgánico."
+                },
+                {
+                    "title": "Rendimiento web y accesibilidad",
+                    "body": "Implementé optimización de imágenes mediante Next/Image, lazy loading, priorización de recursos, caching del lado del servidor, deduplicación de solicitudes y estrategias HTTP de control de caché.\n\nOptimicé el acceso a datos de la galería mediante paginación por cursor y ejecución regional próxima a la base de datos. Incorporé HTML semántico, atributos ARIA, navegación mediante teclado, comportamiento responsivo y preferencias de movimiento reducido."
+                },
+                {
+                    "title": "Integración Web-to-App y entrega en producción",
+                    "body": "Implementé experiencias de descarga localizadas, enlaces canónicos para compartir contenido, códigos QR, Android App Links, navegación mediante intents y flujos contextuales de instalación de la aplicación.\n\nDesplegué la plataforma en Vercel, incluyendo configuración regional del servidor, cabeceras de seguridad e integración con Google Analytics."
+                }
+            ],
+            "engineeringDecisions": [
+                {
+                    "title": "Separación de responsabilidades entre servidor y cliente",
+                    "body": "Utilicé componentes de servidor para resolver datos públicos, renderizar contenido y generar metadata, manteniendo las interfaces intensivas en interacción y los sistemas de animación cinematográfica en el cliente."
+                },
+                {
+                    "title": "Arquitectura modular por funcionalidades",
+                    "body": "Organicé la aplicación alrededor de dominios funcionales independientes, incluyendo la landing, la galería, el renderizado de contenido público y los flujos comerciales, apoyados por módulos compartidos de UI y acceso a datos."
+                },
+                {
+                    "title": "Timeline cinematográfico reversible",
+                    "body": "Utilicé un único timeline de animación controlado por scroll para coordinar escenas visuales y mantener la continuidad de los objetos, evitando tratar cada animación como un efecto aislado."
+                },
+                {
+                    "title": "Contrato compartido de búsqueda",
+                    "body": "Centralicé la semántica de búsqueda y filtrado entre los parámetros de URL, el estado frontend, los endpoints API y los argumentos de las RPCs del backend para mantener consistencia durante todo el flujo de descubrimiento."
+                },
+                {
+                    "title": "Límites del contenido público",
+                    "body": "Reutilicé las proyecciones públicas del backend y la resolución centralizada de objetos para exponer contenido culinario sin introducir el estado autenticado de la aplicación dentro de la plataforma comercial."
+                },
+                {
+                    "title": "SEO desde la arquitectura",
+                    "body": "Integré las rutas canónicas, metadata localizada, datos estructurados y generación dinámica de sitemaps dentro de la arquitectura de contenido público, en lugar de tratar el SEO como una tarea de marketing independiente."
+                }
+            ],
+            "workflows": [
+                {
+                    "title": "Experiencia cinematográfica de producto",
+                    "steps": [
+                        "Scroll del usuario",
+                        "GSAP ScrollTrigger",
+                        "Timeline reversible",
+                        "Orquestación de escenas",
+                        "Transformaciones espaciales",
+                        "Narrativa visual del producto"
+                    ],
+                    "description": "Un sistema coordinado de animaciones conecta objetos visuales y estados del producto entre múltiples escenas, adaptando las composiciones a las dimensiones del viewport y las preferencias de movimiento del usuario."
+                },
+                {
+                    "title": "Descubrimiento CookShare",
+                    "steps": [
+                        "Búsqueda y filtros del usuario",
+                        "Estado React",
+                        "Parámetros de URL",
+                        "Next.js Route Handler",
+                        "Normalización tipada de consultas",
+                        "Supabase/PostgreSQL RPC",
+                        "Proyección pública de datos",
+                        "Renderizado y paginación de la galería"
+                    ],
+                    "description": "El sistema de descubrimiento conecta la interacción frontend, el estado de navegación y las consultas al backend mediante un contrato tipado compartido."
+                },
+                {
+                    "title": "Contenido público y SEO",
+                    "steps": [
+                        "URL localizada",
+                        "Ruta dinámica Next.js",
+                        "Resolución de objetos en servidor",
+                        "Proyección pública del backend",
+                        "Renderizado de contenido",
+                        "Metadata dinámica y JSON-LD",
+                        "Descubrimiento en buscadores"
+                    ],
+                    "description": "Las páginas públicas reutilizan los mismos contratos de datos para las interfaces destinadas a usuarios y la metadata estructurada destinada a buscadores."
+                },
+                {
+                    "title": "Adquisición Web-to-App",
+                    "steps": [
+                        "Descubrimiento de contenido público",
+                        "Página de receta u objeto culinario",
+                        "CTA contextual",
+                        "Android App Link o flujo de instalación",
+                        "Aplicación móvil"
+                    ],
+                    "description": "La experiencia web pública conecta el descubrimiento de contenido con el contexto correspondiente dentro del producto móvil."
+                }
+            ],
+            "designSystemWork": [
+                "Dirección artística original y expresión de marca.",
+                "Layouts editoriales y tipografía monumental.",
+                "Design tokens en CSS y elementos visuales reutilizables.",
+                "Arquitectura de temas claro y oscuro.",
+                "Composición responsiva y layouts adaptados al viewport.",
+                "Motion Design cinematográfico y transiciones semánticas.",
+                "Continuidad de objetos y visualización de producto.",
+                "Estados interactivos y accesibilidad.",
+                "Efectos SVG personalizados e implementación de Liquid Glass.",
+                "Interfaces comerciales de alta fidelidad."
+            ],
+            "evidenceLinks": [
+                {
+                    "href": "https://cookpilot.pro/",
+                    "label": "Web comercial en producción",
+                    "description": "Despliegue de la experiencia web cinematográfica e interactiva."
+                },
+                {
+                    "href": "https://cookpilot.pro/es/gallery",
+                    "label": "Plataforma de descubrimiento CookShare",
+                    "description": "Descubrimiento, búsqueda y filtrado funcional de contenido público."
+                },
+                {
+                    "href": "https://github.com/Paz1CP/CookPilot-Web",
+                    "label": "Código fuente",
+                    "description": "Implementación con React, Next.js, TypeScript y arquitectura frontend."
+                },
+                {
+                    "href": "https://github.com/Paz1CP/CookPilot-Web/blob/master/docs/cookpilot_artistic_direction.md",
+                    "label": "Documentación de dirección artística",
+                    "description": "Principios canónicos de identidad visual, composición y diseño de movimiento."
+                },
+                {
+                    "href": "https://github.com/Paz1CP/CookPilot-Web/tree/master/docs/cookshare",
+                    "label": "Documentación técnica de CookShare",
+                    "description": "Arquitectura de contenido público, contratos de descubrimiento e integración Web-to-App."
+                }
+            ],
+            "technicalHighlights": [
+                "React 19",
+                "Next.js 16",
+                "TypeScript",
+                "App Router",
+                "Server Components",
+                "Client Components",
+                "React Hooks",
+                "Context API",
+                "SSR",
+                "Route Handlers",
+                "GSAP",
+                "ScrollTrigger",
+                "Motion",
+                "CSS Modules",
+                "Design Tokens",
+                "SVG",
+                "Responsive Design",
+                "Supabase",
+                "PostgreSQL",
+                "SQL RPCs",
+                "REST APIs",
+                "Cursor Pagination",
+                "Technical SEO",
+                "JSON-LD",
+                "i18n",
+                "Vercel"
+            ],
+            "currentState": [
+                "Plataforma web comercial diseñada, desarrollada y desplegada en cookpilot.pro.",
+                "Experiencia de producto cinematográfica, responsiva y bilingüe con identidad visual original.",
+                "CookShare implementado como plataforma funcional de descubrimiento y distribución de contenido público conectada al backend existente.",
+                "Infraestructura de SEO técnico, renderizado dinámico de contenido y adquisición Web-to-App implementada."
             ]
         },
         {
