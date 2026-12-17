@@ -17,7 +17,6 @@ export function Experience({ content, studies, onOpen }: {
       <div className="site-shell-wide">
         <header className="experience__header">
           <div>
-            <p className="type-eyebrow">{content.eyebrow}</p>
             <h2 id="experience-title" className="type-section-title" tabIndex={-1}>{content.headline}</h2>
           </div>
           <p className="experience__intro">{content.intro}</p>
@@ -27,8 +26,8 @@ export function Experience({ content, studies, onOpen }: {
             const study = studies.find(entry => entry.slug === item.slug);
             if (!study) return null;
             return (
-              <motion.article key={item.slug} className="experience-item" data-project={item.slug}
-                initial={reduced ? false : { opacity: 0, y: 22 }}
+              <motion.article key={item.slug} id={item.slug} className="experience-item" data-project={item.slug}
+                initial={reduced ? false : { opacity: .85, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "100px" }}
                 transition={{ duration: reduced ? 0 : 0.52, ease: [0.16, 1, 0.3, 1] }}>
                 <ProductArt project={item} images={study.images} />

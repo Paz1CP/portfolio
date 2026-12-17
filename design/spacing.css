@@ -47,8 +47,13 @@
   }
 
   .site-shell-wide {
-    width: min(calc(100% - (var(--page-gutter) * 2)), var(--content-wide));
-    margin-inline: auto;
+    --shell-offset: var(--portfolio-content-offset, 0px);
+    width: min(calc(100% - var(--shell-offset) - var(--page-gutter) * 2), var(--content-wide));
+    margin-inline-start: max(
+      calc(var(--shell-offset) + var(--page-gutter)),
+      calc((100% + var(--shell-offset) - var(--content-wide)) / 2)
+    );
+    margin-inline-end: auto;
   }
 
   .section-y {
@@ -59,13 +64,10 @@
     padding-block: var(--hero-pad-y);
   }
 
-  .desktop-rail-offset {
-    padding-left: var(--rail-width);
-  }
-
-  @media (max-width: 767px) {
-    .desktop-rail-offset {
-      padding-left: 0;
+  @media (width > 767px) {
+    .portfolio-page {
+      /* Reserve space inside the content gutters so section backgrounds span the viewport. */
+      --portfolio-content-offset: var(--rail-width);
     }
   }
 }

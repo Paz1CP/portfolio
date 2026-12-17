@@ -470,4 +470,16 @@
       transform: translateY(-1px);
     }
   }
+
+  @media (min-width: 768px) and (max-height: 440px) {
+    .side-dock__frame {
+      gap: 0.45rem;
+    }
+
+    .side-dock__item,
+    .side-dock__language-item {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
 }

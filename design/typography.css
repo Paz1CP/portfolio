@@ -27,6 +27,7 @@
   --display-serif-tracking: -0.055em;
 
   --display-section-size: clamp(2.75rem, 5vw, 4rem);
+  --display-section-increase: 20px;
   --display-section-line: 1.08;
   --display-section-tracking: -0.045em;
 
@@ -48,6 +49,12 @@
 /* ==========================================================================
    Tailwind v4 theme tokens
    ========================================================================== */
+
+@media (max-width: 500px) {
+  :root {
+    --display-section-increase: clamp(5px, calc(8vw - 20px), 20px);
+  }
+}
 
 @theme inline {
   --font-sans: var(--font-sans-stack);
@@ -169,10 +176,11 @@
 
   .type-section-title {
     font-family: var(--font-serif-stack);
-    font-size: var(--display-section-size);
+    font-size: calc(var(--display-section-size) + var(--display-section-increase));
     line-height: var(--display-section-line);
     letter-spacing: var(--display-section-tracking);
-    font-weight: 400;
+    font-weight: 700;
+    color: var(--copy-primary);
   }
 
   .type-title-xl {

@@ -18,6 +18,14 @@ const tools: Record<string, string> = {
   "Cloudflare R2": "cloudflare", CSS3: "css3", Figma: "figma", Vercel: "vercel",
 };
 
+const capabilityTools: Record<string, string> = {
+  "Drizzle ORM": "drizzle", Zod: "zod", Gemini: "googlegemini", MCP: "modelcontextprotocol",
+  "Playwright MCP": "playwright", OpenRouter: "openrouter", MediaPipe: "mediapipe", "GitHub Actions": "githubactions",
+  Trivy: "trivy", Workers: "cloudflareworkers", Paddle: "paddle", RevenueCat: "revenuecat",
+  "Google Play Billing": "googleplay", "Huawei IAP": "huawei", Git: "git",
+  Codemagic: "codemagic", "App Stores": "appstore", PostHog: "posthog",
+};
+
 const featured: Record<string, string[]> = {
   mirai: ["TypeScript", "Node.js", "PostgreSQL", "Google Cloud", "Docker"],
   "cookpilot-web": ["React", "Next.js", "TypeScript", "Supabase", "Vercel"],
@@ -26,8 +34,8 @@ const featured: Record<string, string[]> = {
   "4track-vistogps-pro": ["Flutter", "Dart", "Figma"],
 };
 
-function Technology({ name }: { name: string }) {
-  const icon = tools[name];
+export function Technology({ name }: { name: string }) {
+  const icon = tools[name] ?? capabilityTools[name];
   return (
     <span className="project-tech">
       {icon && <Image src={`/images/stack/${icon}.svg`} data-icon={icon} alt="" width={21} height={21} />}

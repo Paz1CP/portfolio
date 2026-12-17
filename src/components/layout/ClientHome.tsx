@@ -73,16 +73,24 @@ function redirectLegacyAnchor() {
   document.getElementById(target)?.scrollIntoView({ block: "start" });
 }
 
-function openExperience(slug: string) {
+function openExperience(slug: string, section: "experience" | "hero" = "experience") {
   const url = new URL(window.location.href);
-  url.searchParams.delete("experience");
-  url.hash = "experience";
 
-  // Back should return to the timeline at the original scroll position.
-  window.history.replaceState(window.history.state, "", url);
+  if (section === "experience") {
+    url.searchParams.delete("experience");
+    url.hash = section;
+    // Back should return to the timeline at the original scroll position.
+    window.history.replaceState(window.history.state, "", url);
+  }
+
+  url.hash = section;
   url.searchParams.set("experience", slug);
   window.history.pushState({ portfolioExperience: true }, "", url);
   window.dispatchEvent(new Event(experienceChange));
+}
+
+function openCoverExperience(slug: string) {
+  openExperience(slug, "hero");
 }
 
 function closeExperience() {
@@ -93,7 +101,7 @@ function closeExperience() {
 
   const url = new URL(window.location.href);
   url.searchParams.delete("experience");
-  url.hash = "experience";
+  if (url.hash !== "#hero") url.hash = "experience";
   window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(experienceChange));
 }
@@ -126,7 +134,8 @@ export function ClientHome() {
   }, []);
 
   return (
-    <main className="portfolio-page desktop-rail-offset">
+    <div className="portfolio-page">
+      <a className="skip" href="#experience">{dictionary.heroContent.skip}</a>
       <MemoBackground />
       <div className="grain-layer" />
       <div className="page-vignette" />
@@ -136,14 +145,18 @@ export function ClientHome() {
         locale={locale}
         onToggleLocale={handleToggleLocale}
       />
+      <main>
       <MemoHero
+        projects={dictionary.experienceContent.items}
         content={dictionary.heroContent}
         siteConfig={dictionary.siteConfig}
+        onOpen={openCoverExperience}
       />
       <MemoExperience content={dictionary.experienceContent} studies={dictionary.caseStudies} onOpen={openExperience} />
       <MemoCapabilities content={dictionary.capabilitiesContent} lightboxLabels={dictionary.caseStudySectionTitles} />
       <MemoContact content={dictionary.contactContent} siteConfig={dictionary.siteConfig} />
-      <MemoFooter content={dictionary.footerContent} siteConfig={dictionary.siteConfig} />
+      </main>
+      <MemoFooter content={dictionary.footerContent} siteConfig={dictionary.siteConfig} note={dictionary.contactContent.availabilityNote} />
 
       <CaseStudyModal
         experience={selectedExperience}
@@ -151,6 +164,6 @@ export function ClientHome() {
         sectionTitles={dictionary.caseStudySectionTitles}
         onClose={closeExperience}
       />
-    </main>
+    </div>
   );
 }

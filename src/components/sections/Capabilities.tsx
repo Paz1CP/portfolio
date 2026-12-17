@@ -15,6 +15,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import type { Dictionary } from "@/app/i18n";
 import { ImageLightbox } from "./ImageLightbox";
+import { Technology } from "./ProjectPresentation";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
@@ -99,7 +100,7 @@ function CapabilityCard({
 
           <div className="capability-card__proof">
             <Image
-              src={item.proofImage}
+              src={`/images/editorial/${item.index}.webp`}
               alt={item.proofAlt}
               fill
               sizes={index >= 3 ? "(max-width: 720px) 90vw, 45vw" : "(max-width: 720px) 90vw, (max-width: 1120px) 45vw, 30vw"}
@@ -111,7 +112,7 @@ function CapabilityCard({
         <div className="capability-card__keywords">
           {item.keywords.map((keyword) => (
             <span key={keyword} className="capability-card__keyword">
-              {keyword}
+              <Technology name={keyword} />
             </span>
           ))}
         </div>
@@ -161,8 +162,6 @@ export function Capabilities({
             ease: easeOutExpo,
           }}
         >
-          <p className="type-eyebrow">{content.eyebrow}</p>
-
           <h2
             id="capabilities-title"
             className="capabilities__title type-section-title"

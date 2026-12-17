@@ -1,218 +1,54 @@
-﻿"use client";
-
 import Image from "next/image";
-import { DocumentDownload, Send2 } from "iconsax-reactjs";
-import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, FileDown, Mail } from "lucide-react";
 import type { Dictionary } from "@/app/i18n";
 
-const easeOutExpo = [0.16, 1, 0.3, 1] as const;
-
-type HeroContent = Dictionary["heroContent"];
-type SiteConfig = Dictionary["siteConfig"];
-
-export function Hero({
-  content,
-  siteConfig,
-}: {
-  content: HeroContent;
-  siteConfig: SiteConfig;
+export function Hero({ content, siteConfig, projects, onOpen }: {
+  content: Dictionary["heroContent"];
+  siteConfig: Dictionary["siteConfig"];
+  projects: Dictionary["experienceContent"]["items"];
+  onOpen: (slug: string) => void;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  const headlineLead = content.headline.slice(0, -content.headlineAccent.length).trimEnd();
-
-  const containerTransition = shouldReduceMotion
-    ? { duration: 0 }
-    : {
-        duration: 0.8,
-        ease: easeOutExpo,
-        staggerChildren: 0.08,
-        delayChildren: 0.08,
-      };
-
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : 18,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
-
   return (
-    <section
-      id="hero"
-      className="portfolio-hero"
-      aria-labelledby="portfolio-hero-title"
-    >
-      <div className="portfolio-hero__ambient" aria-hidden="true" />
-      <div className="portfolio-hero__grid" aria-hidden="true" />
-      <div className="portfolio-hero__light" aria-hidden="true" />
-
-      <div className="site-shell-wide portfolio-hero__layout">
-        <motion.div
-          className="portfolio-hero__content"
-          initial="hidden"
-          animate="visible"
-          transition={containerTransition}
-        >
-          <motion.p
-            className="portfolio-hero__availability type-label-s"
-            variants={itemVariants}
-            transition={{ duration: 0.7, ease: easeOutExpo }}
-          >
-            {content.availability}
-          </motion.p>
-
-          <motion.div
-            className="portfolio-hero__identity"
-            variants={itemVariants}
-            transition={{ duration: 0.7, ease: easeOutExpo }}
-          >
-            <p className="portfolio-hero__name type-body-s">{siteConfig.name}</p>
-            <p className="portfolio-hero__eyebrow">{siteConfig.role}</p>
-          </motion.div>
-
-          <motion.h1
-            id="portfolio-hero-title"
-            className="portfolio-hero__title type-display-hero"
-            variants={itemVariants}
-            transition={{ duration: 0.78, ease: easeOutExpo }}
-          >
-            <span className="portfolio-hero__title-line">{headlineLead}</span>{" "}
-            <span className="portfolio-hero__title-accent">{content.headlineAccent}</span>
-          </motion.h1>
-
-          <motion.p
-            className="portfolio-hero__subtitle type-body-l"
-            variants={itemVariants}
-            transition={{ duration: 0.7, ease: easeOutExpo }}
-          >
-            {content.subheadline}
-          </motion.p>
-
-          <motion.div
-            className="portfolio-hero__actions"
-            variants={itemVariants}
-            transition={{ duration: 0.7, ease: easeOutExpo }}
-          >
-            <a
-              className="portfolio-hero__whatsapp-btn"
-              href={`https://wa.me/51973886687?text=${encodeURIComponent(content.whatsappMessage)}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={content.whatsappAriaLabel}
-            >
-              <Image
-                src="/whatsapp.png"
-                alt=""
-                width={52}
-                height={52}
-                unoptimized
-                loading="eager"
-                className="portfolio-hero__whatsapp-icon"
-              />
-            </a>
-
-            <a
-              className="btn btn-primary focus-ring group portfolio-hero__contact-btn"
-              href={`mailto:${siteConfig.email}`}
-              aria-label={content.primaryAriaLabel}
-            >
-              <Send2 size={19} color="currentColor" variant="Bold" />
-              {content.primaryCta}
-            </a>
-
-            <a
-              className="btn btn-secondary focus-ring group portfolio-hero__resume-btn"
-              href={siteConfig.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={content.secondaryAriaLabel}
-            >
-              <DocumentDownload size={19} color="currentColor" variant="TwoTone" />
-              {content.secondaryCta}
-            </a>
-          </motion.div>
-
-        </motion.div>
-
-        <motion.div
-          className="portfolio-hero__portrait-wrap"
-          initial={{
-            opacity: 0,
-            x: shouldReduceMotion ? 0 : 34,
-            y: shouldReduceMotion ? 0 : 10,
-            rotate: shouldReduceMotion ? 0 : - 1.2,
-          }}
-          animate={{
-            opacity: 1,
-            x: 0,
-            y: 0,
-            rotate: 0,
-          }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.32,
-            ease: easeOutExpo,
-            delay: 0.22,
-          }}
-          whileHover={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  y: -8,
-                  rotate: 0.6,
-                  transition: {
-                    duration: 0.55,
-                    ease: easeOutExpo,
-                  },
-                }
-          }
-        >
-          <div className="portfolio-hero__portrait">
-            <Image
-              src="/images/me.png"
-              alt={content.portraitAlt}
-              fill
-              priority
-              sizes="(max-width: 1440px) 84vw, (max-width: 1180px) 24rem, 29rem"
-              className="portfolio-hero__portrait-image"
-            />
-
-            <span className="portfolio-hero__portrait-corner portfolio-hero__portrait-corner--tl" />
-            <span className="portfolio-hero__portrait-corner portfolio-hero__portrait-corner--br" />
+    <section id="hero" className="cover" aria-labelledby="portfolio-hero-title">
+      <div className="site-shell-wide">
+        <div className="cover-stage">
+          <div className="cover-copy">
+            <p className="cover-name">{siteConfig.name}</p>
+            <p className="cover-role">{siteConfig.role}</p>
+            <h1 id="portfolio-hero-title" className="type-section-title" tabIndex={-1}>{content.headline}</h1>
+            <p className="cover-summary">{content.subheadline}</p>
+            <div className="cover-actions">
+              <a className="btn btn-primary" href={`mailto:${siteConfig.email}`} aria-label={content.primaryAriaLabel}>
+                <Mail size={18} />{content.primaryCta}<ArrowUpRight size={16} />
+              </a>
+              <a className="btn btn-secondary" href={siteConfig.resumeUrl} target="_blank" rel="noreferrer" aria-label={content.secondaryAriaLabel}>
+                <FileDown size={18} />{content.secondaryCta}
+              </a>
+              <a className="messenger" target="_blank" rel="noreferrer" aria-label={content.whatsappAriaLabel}
+                href={`https://wa.me/51973886687?text=${encodeURIComponent(content.whatsappMessage)}`}>
+                <Image src="/images/editorial/message.webp" alt="" width={44} height={44} loading="eager" />
+              </a>
+            </div>
           </div>
-
-        <motion.div
-  className="portfolio-hero__signature"
-  initial={{
-    opacity: 0,
-    y: shouldReduceMotion ? 0 : 18,
-  }}
-  animate={{
-    opacity: 0.94,
-    y: 0,
-  }}
-  transition={{
-    duration: shouldReduceMotion ? 0 : 0.32,
-    ease: easeOutExpo,
-    delay: 0.55,
-  }}
-  aria-hidden="true"
->
-  <div className="portfolio-hero__signature-mark">
-    <Image
-      src="/images/signature.png"
-      alt=""
-      fill
-      sizes="(max-width: 960px) 20rem, 30rem"
-      className="object-contain"
-    />
-  </div>
-</motion.div>
-        </motion.div>
+          <div className="sitting">
+            <div className="threads threads-back" />
+            <div className="sitting-photo">
+              <Image src="/images/editorial/portrait.webp" alt={content.portraitAlt} width={1086} height={1448} preload />
+            </div>
+            <div className="threads threads-front" />
+            <Image className="autograph" src="/images/editorial/signature.webp" alt="" width={800} height={320} loading="eager" />
+          </div>
+        </div>
+        <nav className="work-index" aria-label={content.projectIndex}>
+          {projects.map(item => (
+            <button key={item.slug} id={`hero-${item.slug}-trigger`} type="button"
+              aria-haspopup="dialog" onClick={() => onOpen(item.slug)}>
+              <Image src={item.logo} alt="" width={28} height={28} />
+              {item.company.split(" · ")[0].replace(" S.A.S.", "")}
+              <ArrowRight size={16} aria-hidden />
+            </button>
+          ))}
+        </nav>
       </div>
     </section>
   );

@@ -33,7 +33,6 @@
   }
 
   .capabilities__title {
-    margin-top: var(--space-24);
     max-width: 13ch;
     color: var(--copy-primary);
   }
@@ -292,6 +291,17 @@
     color: rgba(243, 231, 210, 0.78);
     border-color: rgba(243, 231, 210, 0.105);
     background: rgba(11, 9, 7, 0.42);
+  }
+
+  .capability-card__keyword .project-tech {
+    gap: 0.4rem;
+    font: inherit;
+    color: inherit;
+  }
+
+  .capability-card__keyword .project-tech img {
+    width: 0.9rem;
+    height: 0.9rem;
   }
 
   .capability-card__ornament {

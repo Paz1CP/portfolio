@@ -42,17 +42,13 @@
         "subheadline": "Construyo sistemas backend, aplicaciones full-stack y agentes autónomos, desde la arquitectura de software y el modelado de datos hasta el despliegue cloud.",
         "primaryCta": "Contáctame",
         "secondaryCta": "Ver CV",
-        "microProof": "Enfocado en producción, trabajo asíncrono y colaboración con equipos remotos internacionales.",
         "primaryAriaLabel": "Contactar por correo a Christopher Paz León",
         "secondaryAriaLabel": "Ver el CV de Christopher Paz León",
         "whatsappAriaLabel": "Contactar por WhatsApp",
         "whatsappMessage": "Hola Christopher, vi tu portfolio y me gustaría conversar sobre una oportunidad profesional.",
         "portraitAlt": "Retrato de Christopher Paz León",
-        "ornaments": [
-            "Zonas horarias LATAM / US",
-            "Inglés C1",
-            "Remoto · Contractor"
-        ],
+        "projectIndex": "Proyectos",
+        "skip": "Saltar a proyectos",
         "headlineAccent": "y despliego sistemas de software."
     },
     "experienceContent": {
@@ -120,7 +116,7 @@
                 "contextLabel": "Producto comercial propio",
                 "cover": "/images/experience/CookPilot Web/landing_hero.png",
                 "coverAlt": "Hero cinematográfico y tipografía editorial",
-                "logo": "/images/experience/CookPilot/cookpilot_logo.png?v=20261125",
+                "logo": "/images/editorial/cookpilot.webp",
                 "summary": "Una web interactiva para explorar CookPilot y descubrir recetas, menús y planes de comida con CookShare.",
                 "details": [
                     "Diseñé y desarrollé una plataforma web de producción con React, Next.js y TypeScript, combinando componentes reutilizables, React Hooks, gestión de estado, Server y Client Components y una arquitectura modular por funcionalidades.",
@@ -171,7 +167,7 @@
                 "contextLabel": "Producto comercial propio",
                 "cover": "/images/experience/CookPilot/img_app_recipe_detail.png",
                 "coverAlt": "Detalle de Menú",
-                "logo": "/images/experience/CookPilot/cookpilot_logo.png?v=20261125",
+                "logo": "/images/editorial/cookpilot.webp",
                 "summary": "Una app que conecta el menú de la semana con la lista de compras, el presupuesto y la cocina guiada.",
                 "details": [
                     "Diseñé, desarrollé y lancé el producto end-to-end, liderando arquitectura de software, UX/UI, backend y desarrollo multiplataforma con Flutter.",
@@ -218,7 +214,7 @@
                 "contextLabel": "Híbrido · Perú",
                 "cover": "/images/experience/JM/jm_candidate_dashboard.png",
                 "coverAlt": "Panel de candidatos",
-                "logo": "/images/experience/JM/jobmatch_orange.png?v=20261125",
+                "logo": "/images/editorial/jobmatch.webp",
                 "summary": "Una plataforma de selección que usa IA para conectar candidatos y vacantes. Más de 100 personas usaron el MVP.",
                 "details": [
                     "Lideré la arquitectura, implementación y evolución técnica del MVP, incluyendo autenticación, perfiles, vacantes, postulaciones y dashboards.",
@@ -453,7 +449,10 @@
             "AI Software Engineer",
             "Product Engineer",
             "Mobile Software Engineer"
-        ]
+        ],
+        "copy": "Copiar correo",
+        "copied": "Correo copiado",
+        "copyError": "Selecciona el correo para copiarlo"
     },
     "footerContent": {
         "linksLabel": "Enlaces del pie de página",

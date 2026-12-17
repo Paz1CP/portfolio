@@ -3,6 +3,14 @@
    Warm black leather, editorial marks, useful atmosphere.
    ========================================================================== */
 
+:root {
+  --threads-image: url('/images/editorial/threads.svg');
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --threads-image: url('/images/editorial/threads-motion.svg'); }
+}
+
 @layer utilities {
   .grain-layer {
     position: fixed;

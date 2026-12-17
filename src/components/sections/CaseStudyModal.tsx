@@ -242,12 +242,14 @@ export function CaseStudyModal({ experience, project, sectionTitles, onClose }: 
           <Dialog.Overlay className="case-modal__overlay" />
           <Dialog.Content asChild aria-describedby={undefined}
             onOpenAutoFocus={() => {
-              const source = document.getElementById("experience-" + project.slug + "-trigger");
-              trigger.current = document.activeElement === source ? source : null;
+              const section = window.location.hash === "#hero" ? "hero" : "experience";
+              const source = document.getElementById(`${section}-${project.slug}-trigger`);
+              trigger.current = window.history.state?.portfolioExperience ? source : null;
             }}
             onCloseAutoFocus={event => {
               event.preventDefault();
-              (trigger.current ?? document.getElementById("experience-title"))?.focus({ preventScroll: true });
+              const headingId = window.location.hash === "#hero" ? "portfolio-hero-title" : "experience-title";
+              (trigger.current ?? document.getElementById(headingId))?.focus({ preventScroll: true });
               if (!trigger.current && window.location.hash === "#experience") {
                 document.getElementById("experience")?.scrollIntoView({ block: "start" });
               }

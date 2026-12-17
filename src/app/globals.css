@@ -20,8 +20,36 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  background: #0c0a08;
 }
+
+:root {
+  --hairline: #eddab82e;
+  --gold: #f2cb85;
+  --paper: #f7ecdb;
+  --muted: #cabeb0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.portfolio-page { color: var(--paper); background: #0c0a08; }
+.portfolio-page :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.portfolio-page .btn-primary { color: var(--text-inverse); }
+
+.skip {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  padding: 1rem;
+  background: var(--paper);
+  color: #111;
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.skip:focus { transform: none; }
 
 body {
   min-height: 100vh;
