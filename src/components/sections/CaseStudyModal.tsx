@@ -1,399 +1,279 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, CalendarDays, Maximize2, Pause, Play, X } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Pause, Play, Plus, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { Dictionary, ExperienceDetail } from "@/app/i18n";
+import { useEffect, useId, useRef, useState } from "react";
+import type { ExperienceDetail } from "@/app/i18n";
 import { ImageLightbox } from "./ImageLightbox";
+import { previewSrc, ProjectLinks, ProjectStack, type Project, type ProjectLabels } from "./ProjectPresentation";
 
-const easeOutExpo = [0.16, 1, 0.3, 1] as const;
-type SectionTitles = Dictionary["caseStudySectionTitles"];
+type StudyProps = { experience: ExperienceDetail; project: Project; labels: ProjectLabels };
 
-function GalleryCarousel({
-  images,
-  labels,
-}: {
-  images: ExperienceDetail["images"];
-  labels: SectionTitles;
-}) {
-  const shouldReduceMotion = useReducedMotion();
+function GalleryCarousel({ experience, project, labels }: StudyProps) {
+  const images = [...experience.images].sort((a, b) => Number(b.src === project.cover) - Number(a.src === project.cover));
   const [index, setIndex] = useState(0);
-  const [isHover, setIsHover] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [hover, setHover] = useState(false);
+  const touchStart = useRef<number | null>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const current = images[index];
   const count = images.length;
-  const galleryRef = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    const node = galleryRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: 0.1 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (count < 2 || !isVisible || isHover || isPaused || isExpanded || shouldReduceMotion) return;
-
+    if (!playing || expanded || hover || reduce) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex((current) => (current + 1) % count);
-    }, 3500);
-
+      if (!document.hidden) setIndex(value => (value + 1) % count);
+    }, 5000);
     return () => window.clearInterval(timer);
-  }, [count, isVisible, isHover, isPaused, isExpanded, shouldReduceMotion]);
+  }, [count, expanded, hover, playing, reduce]);
 
-  const currentImage = images[index];
-  if (!currentImage) return null;
-  const nextIndex = (index + 1) % count;
-  const visibleImages = [{ ...currentImage, active: true }];
-  // Warm only the next slide after the visible one finishes loading.
-  if (count > 1 && isVisible && !isExpanded && loadedSrc === currentImage.src) {
-    visibleImages.push({ ...images[nextIndex], active: false });
+  useEffect(() => {
+    const track = strip.current;
+    const selected = track?.children[index] as HTMLElement | undefined;
+    if (track && selected) {
+      track.scrollTo({ left: selected.offsetLeft - (track.clientWidth - selected.offsetWidth) / 2,
+        behavior: reduce ? "instant" : "smooth" });
+    }
+  }, [index, reduce]);
+
+  function select(value: number) {
+    setPlaying(false);
+    setIndex((value + count) % count);
   }
 
-  function step(direction: number) {
-    setIsPaused(true);
-    setIndex((current) => (current + direction + count) % count);
-  }
-
-  const RotationIcon = isPaused ? Play : Pause;
+  const Toggle = playing ? Pause : Play;
   return (
-    <figure ref={galleryRef} className="case-modal__gallery" aria-label={labels.gallery}>
-      <div className="case-modal__showcase">
-        <span className="case-modal__showcase-corner case-modal__showcase-corner--tl" />
-        <span className="case-modal__showcase-corner case-modal__showcase-corner--br" />
-
-        <div
-          className="case-modal__carousel"
-          onMouseEnter={() => setIsHover(true)}
-          onMouseLeave={() => setIsHover(false)}
-        >
-          <ImageLightbox
-            src={currentImage.src}
-            alt={currentImage.alt}
-            closeLabel={labels.closeImage}
-            open={isExpanded}
-            onOpenChange={setIsExpanded}
-          >
-            <button type="button" className="case-modal__carousel-expand focus-ring" aria-label={labels.expand}>
-              {visibleImages.map(({ src, alt, active }) => (
-                <Image
-                  key={src}
-                  src={src}
-                  alt={active ? alt : ""}
-                  aria-hidden={!active}
-                  fill
-                  sizes="(max-width: 900px) 85vw, 600px"
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority={active ? "auto" : "low"}
-                  onLoad={() => { if (active) setLoadedSrc(src); }}
-                  ref={(node) => { if (active && node?.complete && node.naturalWidth > 0) setLoadedSrc(src); }}
-                  className={active ? "case-modal__carousel-slide is-active" : "case-modal__carousel-slide"}
-                />
-              ))}
-              <span className="case-modal__carousel-expand-icon" aria-hidden="true">
-                <Maximize2 size={17} />
-              </span>
-            </button>
-          </ImageLightbox>
-
-          {count > 1 && (
-            <div className="case-modal__carousel-controls">
-              <button type="button" className="case-modal__carousel-arrow focus-ring" onClick={() => step(-1)} aria-label={labels.previousImage}>
-                <ArrowLeft size={18} aria-hidden="true" />
-              </button>
-              <button type="button" className="case-modal__carousel-arrow focus-ring" onClick={() => step(1)} aria-label={labels.nextImage}>
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <figcaption className="case-modal__gallery-meta">
-        <span className="type-body-s" aria-live={isPaused || shouldReduceMotion ? "polite" : "off"}>
-          {currentImage.alt}
-        </span>
-        {count > 1 && !shouldReduceMotion && (
-          <button
-            type="button"
-            className="case-modal__carousel-toggle focus-ring"
-            onClick={() => setIsPaused((paused) => !paused)}
-            aria-label={isPaused ? labels.resume : labels.pause}
-          >
-            <RotationIcon size={16} aria-hidden="true" />
+    <figure className="case-gallery" aria-label={labels.gallery}
+      onKeyDown={event => {
+        if (expanded || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        select(index + (event.key === "ArrowRight" ? 1 : -1));
+      }}>
+      <div className="case-screen project-landscape"
+        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+        onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
+        onTouchEnd={event => {
+          if (touchStart.current === null) return;
+          const delta = event.changedTouches[0].clientX - touchStart.current;
+          touchStart.current = null;
+          if (Math.abs(delta) > 55) select(index + (delta > 0 ? -1 : 1));
+        }}>
+        <ImageLightbox {...current} closeLabel={labels.closeImage} open={expanded} onOpenChange={setExpanded}>
+          <button type="button" className="case-enlarge" aria-label={`${labels.expand} · ${current.alt}`}>
+            <Image key={current.src} src={previewSrc(current.src)} alt={current.alt} fill loading="eager" />
+            <span><Maximize2 size={18} /></span>
           </button>
-        )}
+        </ImageLightbox>
+      </div>
+      <figcaption>
+        <span className="case-count">{String(index + 1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>
+        <span aria-live={playing ? "off" : "polite"}>{current.alt}</span>
+        <div className="case-controls">
+          <button type="button" onClick={() => select(index - 1)} aria-label={labels.previousImage}><ArrowLeft size={18} /></button>
+          {!reduce && <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? labels.pause : labels.resume}><Toggle size={14} /></button>}
+          <button type="button" onClick={() => select(index + 1)} aria-label={labels.nextImage}><ArrowRight size={18} /></button>
+        </div>
       </figcaption>
+      <div className="case-filmstrip" ref={strip}>
+        {images.map(({ src, alt }, i) => (
+          <button key={src} type="button" aria-label={alt} aria-pressed={i === index}
+            onClick={() => select(i)}>
+            <Image src={previewSrc(src)} alt="" fill />
+          </button>
+        ))}
+      </div>
     </figure>
   );
 }
 
-function SectionTitle({ children }: { children: ReactNode }) {
-  return (
-    <div className="case-modal__section-header">
-      <h3 className="case-modal__section-title type-title-s">{children}</h3>
-      <span className="case-modal__section-line" />
-    </div>
-  );
+function Points({ items }: { items: string[] }) {
+  return <ul className="case-points">{items.map(text => <li key={text}>{text}</li>)}</ul>;
 }
 
-function BulletList({ items }: { items: string[] }) {
+function Topics({ topics }: { topics: ExperienceDetail["keyWork"] }) {
+  if (!topics[0]?.title) return <Points items={topics.map(topic => topic.body)} />;
   return (
-    <ul className="case-modal__list">
-      {items.map((item) => (
-        <li key={item} className="case-modal__list-item type-body-s">
-          <span className="case-modal__list-bullet" aria-hidden="true" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ChipList({ items }: { items: string[] }) {
-  return (
-    <div className="case-modal__chips">
-      {items.map((item) => (
-        <span key={item} className="case-modal__chip">{item}</span>
+    <div className="case-topics">
+      {topics.map(({ title, body }, i) => (
+        <details key={title} open={i === 0}>
+          <summary>{title}<Plus size={19} aria-hidden /></summary>
+          <p>{body}</p>
+        </details>
       ))}
     </div>
   );
 }
 
-function FlowList({ items }: { items: string[] }) {
+function Engineering({ experience, labels }: StudyProps) {
+  const { keyWork, architecture, engineeringDecisions, designSystemWork, productWorkflow, workflows } = experience;
+  const flows = [...(productWorkflow ? [productWorkflow] : []), ...(workflows ?? [])];
   return (
-    <ol className="case-modal__flow">
-      {items.map((item, index) => (
-        <li key={item} className="case-modal__flow-step type-body-s">
-          <span className="case-modal__flow-number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function TopicGrid({ items }: { items: { title?: string; body: string }[] }) {
-  return (
-    <div className="case-modal__topic-grid">
-      {items.map(({ title, body }) => (
-        <div key={title ?? body} className="case-modal__proof-card">
-          <h4 className="case-modal__topic-title type-title-s">{title}</h4>
-          <p className="type-body-s">{body}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function CaseStudyContent({ experience, labels }: { experience: ExperienceDetail; labels: SectionTitles }) {
-  const { architecture, engineeringDecisions, evidenceLinks, designSystemWork, businessProof, currentState } = experience;
-
-  return (
-    <div className="case-modal__content">
-      <div className="case-modal__hero">
-        <GalleryCarousel images={experience.images} labels={labels} />
-
-        <aside className="case-modal__summary">
-          <div className="case-modal__meta-grid">
-            <div className="case-modal__meta-card">
-              <p className="case-modal__meta-label type-label-s">{labels.role}</p>
-              <p className="case-modal__meta-value type-body-s">
-                <BriefcaseBusiness size={15} strokeWidth={1.8} aria-hidden="true" />
-                <span>{experience.role}</span>
-              </p>
-            </div>
-            <div className="case-modal__meta-card">
-              <p className="case-modal__meta-label type-label-s">{labels.timeline}</p>
-              <p className="case-modal__meta-value type-body-s">
-                <CalendarDays size={15} strokeWidth={1.8} aria-hidden="true" />
-                <span>{experience.timeline}</span>
-              </p>
-            </div>
-          </div>
-
-          <Dialog.Description className="case-modal__context type-body-s">{experience.context}</Dialog.Description>
-          {experience.purpose && <p className="case-modal__context type-body-s">{experience.purpose}</p>}
-        </aside>
-      </div>
-
-      <section className="case-modal__section">
-        <SectionTitle>{labels.ownership}</SectionTitle>
-        <p className="case-modal__paragraph type-body-m">{experience.owned}</p>
-      </section>
-
+    <>
+      <h3>{labels.keyWork}</h3>
+      <Topics topics={keyWork} />
       {architecture && (
-        <section className="case-modal__section">
-          <SectionTitle>{labels.architecture}</SectionTitle>
-          <p className="case-modal__paragraph type-body-m">{architecture.body}</p>
-          <figure className="case-modal__architecture">
-            <Image src={architecture.src} alt={architecture.alt} width={1536} height={952} sizes="(max-width: 760px) 90vw, 1020px" />
-            <figcaption className="type-body-s">{architecture.caption}</figcaption>
-          </figure>
-        </section>
+        <>
+          <h3>{labels.architecture}</h3>
+          <p>{architecture.body}</p>
+          <ImageLightbox src={architecture.src} alt={architecture.alt} closeLabel={labels.closeImage}>
+            <button className="case-diagram" type="button" aria-label={`${labels.expand} · ${architecture.alt}`}>
+              <Image src={architecture.src} alt={architecture.alt} width={1536} height={952} />
+              {architecture.caption}<Maximize2 size={15} />
+            </button>
+          </ImageLightbox>
+        </>
       )}
-
-      {experience.productWorkflow && <WorkflowSection {...experience.productWorkflow} />}
-
-      <section className="case-modal__section">
-        <SectionTitle>{labels.keyWork}</SectionTitle>
-        {experience.keyWork[0]?.title
-          ? <TopicGrid items={experience.keyWork} />
-          : <BulletList items={experience.keyWork.map(({ body }) => body)} />}
-      </section>
-
-      {experience.workflows?.map((workflow) => (
-        <WorkflowSection key={workflow.title} {...workflow} />
+      {engineeringDecisions && <><h3>{labels.decisions}</h3><Topics topics={engineeringDecisions} /></>}
+      {flows.map(flow => (
+        <section key={flow.title}>
+          <h3>{flow.title}</h3>
+          {flow.description && <p>{flow.description}</p>}
+          <ol className="case-steps">{flow.steps.map(step => <li key={step}>{step}</li>)}</ol>
+        </section>
       ))}
+      {designSystemWork && <><h3>{labels.designSystemWork}</h3><Points items={designSystemWork} /></>}
+    </>
+  );
+}
 
-      {engineeringDecisions && (
-        <section className="case-modal__section">
-          <SectionTitle>{labels.decisions}</SectionTitle>
-          <TopicGrid items={engineeringDecisions} />
-        </section>
-      )}
+const chapters = ["overview", "engineering", "stack"] as const;
+function CaseStudyContent(props: StudyProps) {
+  const { experience, project, labels } = props;
+  const [chapter, setChapter] = useState<typeof chapters[number]>("overview");
+  const id = useId();
+  const reading = useRef<HTMLDivElement>(null);
+  const reader = useRef<HTMLDivElement>(null);
 
-      {designSystemWork && (
-        <section className="case-modal__section">
-          <SectionTitle>{labels.designSystemWork}</SectionTitle>
-          <BulletList items={designSystemWork} />
-        </section>
-      )}
+  function showChapter(next: typeof chapters[number]) {
+    setChapter(next);
+    if (reader.current) reader.current.scrollTop = 0;
+    const panel = reading.current;
+    const layout = panel?.parentElement;
+    if (panel && layout && panel.getBoundingClientRect().top < layout.getBoundingClientRect().top) {
+      panel.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
 
-      {evidenceLinks && (
-        <section className="case-modal__section">
-          <SectionTitle>{labels.evidence}</SectionTitle>
-          <div className="case-modal__topic-grid">
-            {evidenceLinks.map(({ href, label, description }) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer" className="case-modal__proof-card case-modal__evidence-link focus-ring">
-                <h4 className="case-modal__topic-title type-title-s">{label} <ArrowUpRight size={16} aria-hidden="true" /></h4>
-                <p className="type-body-s">{description}</p>
-              </a>
-            ))}
+  return (
+    <div className="case-layout">
+      <div className="case-visual">
+        <GalleryCarousel {...props} />
+        <ProjectLinks project={project} />
+      </div>
+      <div className="case-reading" ref={reading}>
+        <div className="case-tabs" role="tablist" aria-label={experience.projectName}>
+          {chapters.map((name, i) => (
+            <button key={name} id={id + name} type="button" role="tab"
+              aria-selected={chapter === name} aria-controls={id} tabIndex={chapter === name ? 0 : -1}
+              onClick={() => showChapter(name)}
+              onKeyDown={event => {
+                const count = chapters.length;
+                const next = { ArrowLeft: (i + count - 1) % count, ArrowRight: (i + 1) % count, Home: 0, End: count - 1 }[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                showChapter(chapters[next]);
+                document.getElementById(id + chapters[next])?.focus({ preventScroll: true });
+              }}>
+              {labels[name]}
+            </button>
+          ))}
+        </div>
+        <div className="case-reader" ref={reader} id={id} role="tabpanel" aria-labelledby={id + chapter} tabIndex={0}>
+          <div className="case-page" key={chapter}>
+            {chapter === "overview" && (
+              <>
+                <div className="case-mobile-meta">{experience.timeline} · {project.contextLabel}</div>
+                <h2>{experience.title}</h2>
+                <p>{experience.context}</p>
+                {experience.businessProof && <><h3>{labels.results}</h3><p>{experience.businessProof}</p></>}
+                <h3>{labels.ownership}</h3>
+                <p>{experience.owned}</p>
+                {experience.purpose && <><h3>{labels.approach}</h3><p>{experience.purpose}</p></>}
+                {experience.currentState && <><h3>{labels.currentState}</h3><Points items={experience.currentState} /></>}
+                <div className="case-topics case-contributions">
+                  <details onToggle={({ currentTarget }) => {
+                    if (currentTarget.open) currentTarget.scrollIntoView({ block: "nearest" });
+                  }}>
+                    <summary>{labels.contributions}<Plus size={19} aria-hidden /></summary>
+                    <Points items={project.details} />
+                  </details>
+                </div>
+              </>
+            )}
+            {chapter === "engineering" && <Engineering {...props} />}
+            {chapter === "stack" && (
+              <>
+                <ProjectStack {...props} />
+                {experience.evidenceLinks && (
+                  <>
+                    <h3>{labels.evidence}</h3>
+                    {experience.evidenceLinks.map(({ href, label, description }) => (
+                      <a className="case-source" href={href} key={href} target="_blank" rel="noreferrer">
+                        <strong>{label}<ArrowUpRight size={17} /></strong>{description}
+                      </a>
+                    ))}
+                  </>
+                )}
+              </>
+            )}
           </div>
-        </section>
-      )}
-
-      {businessProof && (
-        <section className="case-modal__section">
-          <SectionTitle>{labels.results}</SectionTitle>
-          <div className="case-modal__proof-card">
-            <p className="type-body-m">{businessProof}</p>
-          </div>
-        </section>
-      )}
-
-      {currentState && (
-        <section className="case-modal__section">
-          <SectionTitle>{labels.currentState}</SectionTitle>
-          <BulletList items={currentState} />
-        </section>
-      )}
-
-      <section className="case-modal__section">
-        <SectionTitle>{labels.technicalHighlights}</SectionTitle>
-        <ChipList items={experience.technicalHighlights} />
-      </section>
+        </div>
+      </div>
     </div>
   );
 }
 
-function WorkflowSection({ title, steps, description }: { title: string; steps: string[]; description?: string }) {
-  return (
-    <section className="case-modal__section">
-      <SectionTitle>{title}</SectionTitle>
-      <FlowList items={steps} />
-      {description && <p className="case-modal__paragraph type-body-m">{description}</p>}
-    </section>
-  );
-}
-
-export function CaseStudyModal({
-  experience,
-  logo,
-  sectionTitles,
-  onClose,
-}: {
+export function CaseStudyModal({ experience, project, sectionTitles, onClose }: {
   experience?: ExperienceDetail;
-  logo?: string;
-  sectionTitles: SectionTitles;
+  project?: Project;
+  sectionTitles: ProjectLabels;
   onClose: () => void;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-  const returnFocus = useRef<HTMLElement | null>(null);
-
+  const reduce = useReducedMotion();
+  const trigger = useRef<HTMLElement | null>(null);
   return (
-    <Dialog.Root open={Boolean(experience)} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <AnimatePresence>
-        {experience && (
-          <Dialog.Portal forceMount>
-            <Dialog.Overlay asChild>
-              <motion.div
-                className="case-modal__overlay"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
-              />
-            </Dialog.Overlay>
-            <Dialog.Content
-              asChild
-              onOpenAutoFocus={() => {
-                returnFocus.current = document.activeElement?.id === "experience-" + experience.slug + "-trigger"
-                  ? document.getElementById("experience-" + experience.slug + "-trigger")
-                  : null;
-              }}
-              onCloseAutoFocus={(event) => {
-                event.preventDefault();
-                const heading = document.getElementById("experience-title");
-                (returnFocus.current ?? heading)?.focus({ preventScroll: true });
-                if (!returnFocus.current && window.location.hash === "#experience") {
-                  document.getElementById("experience")?.scrollIntoView({ block: "start" });
-                }
-              }}
-            >
-              <motion.div
-                className="case-modal"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: easeOutExpo }}
-              >
-                <div className="case-modal__scroll" key={experience.slug}>
-                  <header className="case-modal__topbar">
-                    <div className="case-modal__topbar-content">
-                      {logo && (
-                        <div className="case-modal__topbar-logo-wrapper">
-                          <Image src={logo} alt={experience.projectName} width={80} height={80} className="case-modal__topbar-logo" />
-                        </div>
-                      )}
-
-                      <div className="case-modal__topbar-column">
-                        <p className="case-modal__eyebrow type-label-s">{experience.eyebrow}</p>
-                        <Dialog.Title className="case-modal__top-title type-title-m">{experience.title}</Dialog.Title>
-                      </div>
-                    </div>
-
-                    <Dialog.Close className="case-modal__close" aria-label={sectionTitles.closeExperience}>
-                      <X size={18} aria-hidden="true" />
-                    </Dialog.Close>
-                  </header>
-
-                  <CaseStudyContent experience={experience} labels={sectionTitles} />
+    <Dialog.Root open={Boolean(experience && project)} onOpenChange={open => { if (!open) onClose(); }}>
+      {experience && project && (
+        <Dialog.Portal>
+          <Dialog.Overlay className="case-modal__overlay" />
+          <Dialog.Content asChild aria-describedby={undefined}
+            onOpenAutoFocus={() => {
+              const source = document.getElementById("experience-" + project.slug + "-trigger");
+              trigger.current = document.activeElement === source ? source : null;
+            }}
+            onCloseAutoFocus={event => {
+              event.preventDefault();
+              (trigger.current ?? document.getElementById("experience-title"))?.focus({ preventScroll: true });
+              if (!trigger.current && window.location.hash === "#experience") {
+                document.getElementById("experience")?.scrollIntoView({ block: "start" });
+              }
+            }}>
+            <motion.div className="case-modal" data-project={project.slug}
+              initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : .28 }}>
+              <header className="case-header">
+                <div className="case-brand">
+                  <Image src={project.logo} alt="" width={46} height={46} />
+                  <div>
+                    <Dialog.Title>{experience.projectName}</Dialog.Title>
+                    <p>{experience.role}</p>
+                  </div>
                 </div>
-              </motion.div>
-            </Dialog.Content>
-          </Dialog.Portal>
-        )}
-      </AnimatePresence>
+                <div className="case-meta">
+                  <p>{experience.timeline}</p>
+                  <span>{project.contextLabel}</span>
+                </div>
+                <Dialog.Close className="case-close" aria-label={sectionTitles.closeExperience}><X size={21} /></Dialog.Close>
+              </header>
+              <CaseStudyContent key={project.slug} experience={experience} project={project} labels={sectionTitles} />
+            </motion.div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      )}
     </Dialog.Root>
   );
 }

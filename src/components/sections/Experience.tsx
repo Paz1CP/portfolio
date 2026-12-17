@@ -1,186 +1,58 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
 import type { Dictionary } from "@/app/i18n";
+import { FeaturedTools, ProductArt, ProjectLinks } from "./ProjectPresentation";
 
-const easeOutExpo = [0.16, 1, 0.3, 1] as const;
-type ExperienceContent = Dictionary["experienceContent"];
-type ExperienceItemType = ExperienceContent["items"][number];
-
-function ExperienceTimelineItem({
-  item,
-  index,
-  shouldReduceMotion,
-  cta,
-  onOpen,
-}: {
-  item: ExperienceItemType;
-  index: number;
-  shouldReduceMotion: boolean;
-  cta: string;
+export function Experience({ content, studies, onOpen }: {
+  content: Dictionary["experienceContent"];
+  studies: Dictionary["caseStudies"];
   onOpen: (slug: string) => void;
 }) {
+  const reduced = useReducedMotion();
   return (
-    <motion.div
-      className="experience-item"
-      data-active={item.slug === "mirai"}
-      initial={{
-        opacity: 0,
-        y: shouldReduceMotion ? 0 : 24,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        margin: "0px 0px 120px 0px",
-      }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : 0.32,
-        ease: easeOutExpo,
-        delay: shouldReduceMotion ? 0 : index * 0.035,
-      }}
-    >
-      <div className="experience-item__meta">
-        <p className="experience-item__date type-label-s">{item.date}</p>
-
-        <div className="experience-item__role-group">
-          <h3 className="experience-item__role type-title-m">{item.role}</h3>
-          <p className="experience-item__company type-body-s">{item.company}</p>
-          <p className="experience-item__context type-body-s">{item.contextLabel}</p>
-        </div>
-      </div>
-
-      <article className="experience-item__card">
-        <button
-          id={`experience-${item.slug}-trigger`}
-          type="button"
-          className="experience-item__card-trigger"
-          aria-label={`${cta} · ${item.company}`}
-          aria-haspopup="dialog"
-          onClick={() => onOpen(item.slug)}
-        />
-        <span className="experience-item__corner experience-item__corner--tl" />
-        <span className="experience-item__corner experience-item__corner--br" />
-
-        <div className="experience-item__card-content">
-          <div className="experience-item__cover">
-            <Image
-              src={item.cover}
-              alt={item.coverAlt}
-              fill
-              sizes="(max-width: 980px) 90vw, (max-width: 1470px) 62vw, 900px"
-            />
-          </div>
-
-          <div className="experience-item__overview">
-            <Image className="experience-item__logo" src={item.logo} alt="" width={160} height={160} sizes="208px" />
-            <p className="experience-item__summary type-body-m">{item.summary}</p>
-          </div>
-
-          <ul className="experience-item__details">
-            {item.details.map((detail) => (
-              <li key={detail} className="experience-item__detail type-body-s">
-                {detail}
-              </li>
-            ))}
-          </ul>
-
-          <div className="experience-item__tags">
-            {item.tags.map((tag) => (
-              <span key={tag} className="experience-item__tag">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div className="experience-item__actions">
-            {item.links.map(({ href, label, primary }) => (
-              <a
-                key={href}
-                className={`btn ${primary ? "btn-primary" : "btn-secondary"} focus-ring experience-item__link`}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {label}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </article>
-    </motion.div>
-  );
-}
-
-export function Experience({
-  content,
-  onOpen,
-}: {
-  content: ExperienceContent;
-  onOpen: (slug: string) => void;
-}) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const isInView = useInView(sectionRef, {
-    once: true,
-    margin: "0px 0px 120px 0px",
-  });
-
-  return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      className="experience"
-      aria-labelledby="experience-title"
-    >
+    <section id="experience" className="experience" aria-labelledby="experience-title">
       <div className="site-shell-wide">
-        <motion.div
-          className="experience__header"
-          initial={{
-            opacity: 0,
-            y: shouldReduceMotion ? 0 : 18,
-          }}
-          animate={
-            isInView
-              ? {
-                  opacity: 1,
-                  y: 0,
-                }
-              : undefined
-          }
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.32,
-            ease: easeOutExpo,
-          }}
-        >
-          <p className="type-eyebrow">{content.eyebrow}</p>
-
-          <h2 id="experience-title" className="experience__title type-section-title" tabIndex={-1}>
-            {content.headline}
-          </h2>
-
-          <p className="experience__intro type-body-l">
-            {content.intro}
-          </p>
-        </motion.div>
-
+        <header className="experience__header">
+          <div>
+            <p className="type-eyebrow">{content.eyebrow}</p>
+            <h2 id="experience-title" className="type-section-title" tabIndex={-1}>{content.headline}</h2>
+          </div>
+          <p className="experience__intro">{content.intro}</p>
+        </header>
         <div className="experience__timeline">
-          {content.items.map((item, index) => (
-            <ExperienceTimelineItem
-              key={item.slug}
-              item={item}
-              index={index}
-              shouldReduceMotion={Boolean(shouldReduceMotion)}
-              cta={content.cta}
-              onOpen={onOpen}
-            />
-          ))}
+          {content.items.map(item => {
+            const study = studies.find(entry => entry.slug === item.slug);
+            if (!study) return null;
+            return (
+              <motion.article key={item.slug} className="experience-item" data-project={item.slug}
+                initial={reduced ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "100px" }}
+                transition={{ duration: reduced ? 0 : 0.52, ease: [0.16, 1, 0.3, 1] }}>
+                <ProductArt project={item} images={study.images} />
+                <div className="project-copy">
+                  <p className="project-period">{item.date}</p>
+                  <div className="project-identity">
+                    <Image src={item.logo} alt="" width={56} height={56} />
+                    <h3>{study.projectName}</h3>
+                  </div>
+                  <p className="project-role">{item.role}</p>
+                  <p className="project-summary">{item.summary}</p>
+                  <FeaturedTools slug={item.slug} />
+                  <div className="project-actions">
+                    <button className="project-open" type="button" id={`experience-${item.slug}-trigger`}
+                      aria-haspopup="dialog" aria-label={`${content.cta} · ${study.projectName}`}
+                      onClick={() => onOpen(item.slug)}>
+                      {content.cta}<ArrowRight size={19} aria-hidden />
+                    </button>
+                    <ProjectLinks project={item} />
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

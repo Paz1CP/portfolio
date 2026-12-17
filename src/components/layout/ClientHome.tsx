@@ -140,14 +140,14 @@ export function ClientHome() {
         content={dictionary.heroContent}
         siteConfig={dictionary.siteConfig}
       />
-      <MemoExperience content={dictionary.experienceContent} onOpen={openExperience} />
+      <MemoExperience content={dictionary.experienceContent} studies={dictionary.caseStudies} onOpen={openExperience} />
       <MemoCapabilities content={dictionary.capabilitiesContent} lightboxLabels={dictionary.caseStudySectionTitles} />
       <MemoContact content={dictionary.contactContent} siteConfig={dictionary.siteConfig} />
       <MemoFooter content={dictionary.footerContent} siteConfig={dictionary.siteConfig} />
 
       <CaseStudyModal
         experience={selectedExperience}
-        logo={selectedProject?.logo}
+        project={selectedProject}
         sectionTitles={dictionary.caseStudySectionTitles}
         onClose={closeExperience}
       />

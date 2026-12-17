@@ -59,7 +59,7 @@
         "eyebrow": "Experience",
         "headline": "Engineering across products and systems.",
         "intro": "My work spans backend architecture, autonomous agents, full-stack and mobile products, with ownership from implementation to production.",
-        "cta": "View experience",
+        "cta": "Explore project",
         "items": [
             {
                 "slug": "mirai",
@@ -67,10 +67,10 @@
                 "role": "Full-Stack Software Engineer",
                 "company": "Mirai",
                 "contextLabel": "Independent · Non-commercial project",
-                "cover": "/images/experience/mirai/mirai_product_showcase.png",
-                "coverAlt": "Mirai chat, campaign dashboard and CV editor shown together.",
+                "cover": "/images/experience/mirai/mirai_dashboard.png",
+                "coverAlt": "Campaign status and application tracking",
                 "logo": "/images/experience/mirai/mirai_logo.svg",
-                "summary": "Autonomous agent for job searches, opportunity discovery, application preparation, and campaign management through the user's local browser.",
+                "summary": "An autonomous agent that finds jobs, prepares applications and runs campaigns in the user’s own browser.",
                 "details": [
                     "Designed a full-stack architecture with a modular Node.js and Express backend, PostgreSQL, Next.js, and shared TypeScript contracts.",
                     "Implemented transactions, concurrency control, idempotency, resource-level authorization, and distributed coordination.",
@@ -121,7 +121,7 @@
                 "cover": "/images/experience/CookPilot Web/landing_hero.png",
                 "coverAlt": "Cinematic landing hero and editorial typography",
                 "logo": "/images/experience/CookPilot/cookpilot_logo.png?v=20261125",
-                "summary": "Commercial web platform combining cinematic storytelling, interactive product experiences, and a dynamic culinary content discovery system, built with React, Next.js and TypeScript.",
+                "summary": "An interactive product site for CookPilot and a place to discover recipes, menus and meal plans through CookShare.",
                 "details": [
                     "Designed and engineered a production-grade web platform using React, Next.js and TypeScript, combining reusable components, React Hooks, state management, Server and Client Components, and a feature-based architecture.",
                     "Created an original visual identity and cinematic scroll-driven experience using GSAP, ScrollTrigger, Motion, custom CSS, responsive compositions and a centralized design system.",
@@ -168,11 +168,11 @@
                 "date": "Oct 2025 – Nov 2026",
                 "role": "Founder & Lead Product Engineer",
                 "company": "CookPilot",
-                "contextLabel": "Own Comercial Product",
-                "cover": "/images/experience/cookpilot_product_proof.png",
-                "coverAlt": "CookPilot mobile screens showing meal planning and cooking assistance.",
+                "contextLabel": "Own Commercial Product",
+                "cover": "/images/experience/CookPilot/img_app_recipe_detail.png",
+                "coverAlt": "Menu details",
                 "logo": "/images/experience/CookPilot/cookpilot_logo.png?v=20261125",
-                "summary": "Culinary operating system integrating meal planning, recipes, nutrition, grocery shopping, costs, and cooking assistance within a single mobile product.",
+                "summary": "A mobile app that connects the weekly menu to grocery shopping, budgeting and step-by-step cooking.",
                 "details": [
                     "Designed, developed, and launched the product end to end, leading software architecture, UX/UI, backend engineering, and cross-platform Flutter development.",
                     "Built the PostgreSQL and Supabase backend, modeling interconnected domains, business rules, nutritional planning, and a centralized pricing engine.",
@@ -216,10 +216,10 @@
                 "role": "Technical Product Lead — Contract",
                 "company": "JobMatch S.A.S.",
                 "contextLabel": "Hybrid · Peru",
-                "cover": "/images/experience/jm_product_proof.webp",
-                "coverAlt": "JobMatch recruiting and candidate management interfaces.",
+                "cover": "/images/experience/JM/jm_candidate_dashboard.png",
+                "coverAlt": "Candidate dashboard",
                 "logo": "/images/experience/JM/jobmatch_orange.png?v=20261125",
-                "summary": "AI-powered recruiting and job-matching platform for candidates, companies, and recruiters.",
+                "summary": "An AI recruiting platform that matches candidates with open roles. More than 100 people used the MVP.",
                 "details": [
                     "Led the architecture, implementation, and technical evolution of the MVP, including authentication, profiles, job listings, applications, and dashboards.",
                     "Designed the backend with Supabase, PostgreSQL, RLS, and Edge Functions, developing the AI-assisted matching system later used in production.",
@@ -254,10 +254,10 @@
                 "role": "Mobile Software Engineer",
                 "company": "4Track / VistoGPS · 4Track S.A.S.",
                 "contextLabel": "Remote · Colombia",
-                "cover": "/images/experience/4track_mobile_store_map.webp",
-                "coverAlt": "4Track and VistoGPS mobile interfaces with real-time maps and vehicle tracking.",
+                "cover": "/images/experience/4TRACK/4T_04.png",
+                "coverAlt": "4Track map showing a dated route with direction arrows and an endpoint.",
                 "logo": "/images/experience/4TRACK/4track-logo.webp",
-                "summary": "Real-time GPS tracking and fleet management platform.",
+                "summary": "Real-time GPS tracking and fleet management for a platform serving more than 5,000 customers.",
                 "details": [
                     "Redesigned and developed production Flutter applications as the sole mobile/frontend owner for a platform serving 5,000+ customers.",
                     "Implemented real-time GPS tracking through WebSockets, map rendering, state management, and mobile architecture.",
@@ -465,9 +465,9 @@
             "slug": "mirai",
             "projectName": "Mirai",
             "eyebrow": "Independent project",
-            "title": "Autonomous agents and distributed browser execution.",
-            "context": "Mirai helps candidates discover opportunities, prepare applications and carry out browser tasks within a user-defined mandate. It connects professional profile data, documents, campaigns and application tracking to an autonomous agent operating the user's linked local Chrome.",
-            "owned": "I designed, implemented and deployed the entire system: product definition, frontend, backend, data architecture, agent runtime, browser extension, billing, security, cloud infrastructure and technical documentation.",
+            "title": "A job search agent that works in your browser.",
+            "context": "Candidates choose what to delegate. Mirai uses their profile and documents to prepare applications, submit them in Chrome and track the status of each one in a dashboard.",
+            "owned": "I designed and shipped the entire system, from the Chrome extension and agent runtime to the database, billing and Google Cloud infrastructure.",
             "role": "Full-Stack Software Engineer",
             "timeline": "Nov 2026 – Present",
             "images": [
@@ -545,7 +545,7 @@
                 "CI/CD",
                 "Paddle"
             ],
-            "purpose": "Independent, non-commercial project for applied research and end-to-end software engineering. Payment integrations demonstrate system engineering and do not constitute a commercial offering.",
+            "purpose": "Mirai is an independent research project. The payments integration demonstrates how to bill for AI usage. It has no commercial offering.",
             "architecture": {
                 "body": "A TypeScript monorepo separates the Next.js web application, Express API and WXT browser extension, sharing Zod contracts and CV rendering components. Web and API are deployed as independent Cloud Run services. The API uses a modular monolith with domain modules, Neon PostgreSQL and Drizzle ORM, private S3-compatible object storage, Vertex AI and Paddle. The extension connects the user's local browser to the backend through the workspace WebSocket.",
                 "src": "/images/experience/mirai/mirai_system_architecture.png",
@@ -644,10 +644,10 @@
             "slug": "cookpilot-web",
             "projectName": "CookPilot Web",
             "eyebrow": "Frontend Engineering / UI/UX Design",
-            "title": "Advanced frontend engineering meets cinematic web design.",
-            "context": "CookPilot Web is the commercial and public discovery platform of the CookPilot ecosystem. It combines an editorial, cinematic product experience with a functional web application that allows visitors to discover, explore and share culinary content.\n\nThe platform was designed to establish a distinctive visual identity, communicate the mobile product's capabilities through interactive experiences, and create an organic acquisition channel through searchable, indexable public content.",
-            "owned": "I designed and engineered the platform end to end, owning its artistic direction, UX/UI, design system, frontend architecture, React and Next.js implementation, motion engineering, backend integration, public content discovery, technical SEO and production deployment.",
-            "purpose": "Build a commercial web experience that balances sophisticated visual design with real application functionality, demonstrating how React and Next.js can support both expressive product storytelling and data-driven web experiences within a single architecture.",
+            "title": "From finding a recipe to cooking with CookPilot.",
+            "context": "Visitors to cookpilot.pro can try the app’s features before installing it. CookShare lets them search for recipes, menus and meal plans and share them through public links.",
+            "owned": "I directed the visual design and built the site in React and Next.js. I created the animations, connected search to the CookPilot backend and deployed the site on Vercel.",
+            "purpose": "I paired interactive product demos with pages that search engines can index. Each recipe gives people another way to discover the app.",
             "role": "Frontend Software Engineer & UI/UX Designer",
             "timeline": "APR 2026 – SEP 2026",
             "images": [
@@ -876,19 +876,17 @@
                 "Vercel"
             ],
             "currentState": [
-                "Designed, developed and deployed the commercial web platform at cookpilot.pro.",
-                "Delivered a cinematic, responsive and bilingual product experience with an original visual identity.",
-                "Implemented CookShare as a functional public content discovery and distribution platform connected to the existing backend.",
-                "Established technical SEO, dynamic content rendering and web-to-app acquisition infrastructure."
+                "A bilingual site with interactive shopping lists and guided cooking demos.",
+                "A public catalog with filters, dynamic pages and links into the app."
             ]
         },
         {
             "slug": "cookpilot",
             "projectName": "CookPilot",
             "eyebrow": "Startup / Own commercial product",
-            "title": "A culinary operating system built end to end.",
-            "context": "CookPilot connects a daily food decision to an actionable plan, shopping list, cooking session and progress record. Ingredients, recipes, menus, meal moments, days and weeks form a shared domain linked to nutrition, costs, reuse and cooking assistance. I built the product across the Flutter application, backend, data architecture, AI integrations, UX/UI and monetization.",
-            "owned": "I led the entire product lifecycle as founder and lead engineer: product definition, system design, relational modeling, backend, mobile architecture, UX/UI, applied AI, billing, integrations, analytics and store releases.",
+            "title": "From weekly meal plan to shopping list.",
+            "context": "Pick a recipe and CookPilot calculates ingredients, cost and nutritional value. The same plan guides the shopping trip and walks the cook through each step in the kitchen.",
+            "owned": "I founded CookPilot and designed the product. I built the Flutter app, Supabase backend, AI cooking assistant and in-app purchases.",
             "role": "Founder & Lead Product Engineer",
             "timeline": "Oct 2025 – Nov 2026",
             "images": [
@@ -997,9 +995,8 @@
                 "Figma-to-Flutter implementation"
             ],
             "currentState": [
-                "Built and launched the product end to end, from the initial product and UX/UI definition to the mobile application, backend and integrations.",
-                "Delivered an interconnected culinary workflow covering planning, import, shopping, execution, nutrition and costs.",
-                "Implemented multi-store monetization, product analytics and production releases for Google Play and Huawei AppGallery."
+                "I released the app on Google Play and Huawei AppGallery.",
+                "I integrated subscriptions, purchases and analytics across both stores."
             ],
             "productWorkflow": {
                 "title": "Product workflow",
@@ -1019,9 +1016,9 @@
             "slug": "jobmatch",
             "projectName": "JobMatch S.A.S.",
             "eyebrow": "Experience / Contract",
-            "title": "Full-stack foundation for a recruiting platform.",
-            "context": "JobMatch connects candidates, companies and recruiters through job discovery, applications and AI-assisted matching. I led the technical foundation of its MVP, covering authentication, user and company profiles, vacancies, applications, dashboards and backend infrastructure.",
-            "owned": "I was responsible for technical product definition, architecture, implementation and handoff, collaborating with UX/UI and translating recruiting and business requirements into working software.",
+            "title": "Matching candidates to open roles.",
+            "context": "JobMatch brings profiles, job listings and applications together. Its AI matching system compares candidate profiles with openings to help recruiting teams find potential hires.",
+            "owned": "I led development of the MVP alongside the design team. I migrated the frontend from Flutter Web to Next.js and handed the V1 team the matching system that later went into production.",
             "role": "Technical Product Lead — Contract",
             "timeline": "May 2025 – Mar 2026",
             "images": [
@@ -1087,15 +1084,15 @@
                     ]
                 }
             ],
-            "businessProof": "The MVP was used by 100+ users. My technical and product contribution supported the foundation behind PEN 67,000 in funding awarded to the project through ProInnóvate / Startup Perú 12G. I delivered the technical foundation and matching workflow for continued development of V1."
+            "businessProof": "More than 100 people used the MVP. The project secured PEN 67,000 in funding through ProInnóvate / Startup Perú 12G."
         },
         {
             "slug": "4track-vistogps-pro",
             "projectName": "4Track / VistoGPS",
             "eyebrow": "Production software",
-            "title": "Real-time GPS applications delivered to production.",
-            "context": "4Track / VistoGPS is a real-time GPS tracking and fleet management platform used by businesses to monitor vehicles and operational activity. The mobile work focused on tracking, maps, authentication, synchronization and delivery across multiple app stores.",
-            "owned": "I owned the mobile/frontend work end to end: UX/UI redesign, Flutter implementation, mobile architecture, real-time map flows, native integrations, store releases and collaboration with backend, infrastructure and management teams.",
+            "title": "A live view of the fleet from a phone.",
+            "context": "With 4Track and VistoGPS, operators can locate vehicles and review their routes. The apps sync data when connectivity returns.",
+            "owned": "I was the sole mobile frontend engineer. I redesigned the screens in Figma, built the Flutter apps and coordinated releases with the backend and infrastructure teams.",
             "role": "Mobile Software Engineer",
             "timeline": "Oct 2024 – Oct 2025",
             "images": [
@@ -1149,13 +1146,13 @@
                 "Codemagic",
                 "Figma"
             ],
-            "businessProof": "Contributed to a platform serving 5,000+ customers. Delivered mobile applications across three app stores, with public listings showing 1,000+ downloads across related production apps. The delivered design and implementation remained in production after the engagement."
+            "businessProof": "The platform serves over 5,000 customers. I shipped the apps across three stores, with 1,000+ downloads shown in public listings. The redesign stayed in production after my engagement ended."
         }
     ],
     "caseStudySectionTitles": {
         "role": "Role",
         "timeline": "Timeline",
-        "ownership": "Ownership",
+        "ownership": "My role",
         "keyWork": "Key work",
         "architecture": "System architecture",
         "decisions": "Engineering decisions",
@@ -1164,7 +1161,7 @@
         "designSystemWork": "Design system",
         "evidence": "Engineering evidence",
         "results": "Results",
-        "currentState": "Delivered scope",
+        "currentState": "In production",
         "previousImage": "Previous image",
         "nextImage": "Next image",
         "pause": "Pause gallery",
@@ -1172,6 +1169,17 @@
         "expand": "Expand image",
         "closeImage": "Close image",
         "closeExperience": "Close experience",
-        "gallery": "Image gallery"
+        "gallery": "Image gallery",
+        "overview": "Overview",
+        "engineering": "Engineering",
+        "stack": "Tech stack",
+        "contributions": "Technical contributions",
+        "tools": "Tools and platforms",
+        "approach": "Scope",
+        "systems": "Architecture and data",
+        "intelligence": "AI and automation",
+        "interface": "Interface and experience",
+        "delivery": "Operations and delivery",
+        "commerce": "Payments and analytics"
     }
 }
